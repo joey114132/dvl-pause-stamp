@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pause Stamp — stamp each break you actually take" />
+    <title>Pause Stamp · Day 10</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amarante&family=Overpass+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+KR:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vellum-edge" aria-hidden="true"></div>
+
+    <header class="mast reveal">
+      <div>
+        <p class="eyebrow" data-i18n="brandTag">daily vision lab</p>
+        <h1>Pause Stamp</h1>
+        <p class="ko">멈춤 도장</p>
+        <p class="lede" data-i18n="lede">tagline</p>
+      </div>
+      <div class="mast-tools">
+        <div id="lang-toggle" class="lang-toggle"></div>
+        <p class="stamp" data-i18n="privacyShort">local only</p>
+      </div>
+    </header>
+
+    <main class="stage reveal" style="--d: 0.1s">
+      <section class="press-panel">
+        <h2 data-i18n="stampTitle">Stamp a pause</h2>
+        <p class="hint" data-i18n="stampHint">Tap when you actually stepped away.</p>
+        <button id="stamp-btn" type="button" class="wax-btn" aria-label="Stamp break">
+          <span class="wax-ring" aria-hidden="true"></span>
+          <span class="wax-core" aria-hidden="true">⏸</span>
+          <span class="wax-label" data-i18n="btnStamp">Stamp break</span>
+        </button>
+      </section>
+
+      <aside class="ledger reveal" style="--d: 0.18s">
+        <div class="ledger-head">
+          <h3 data-i18n="ledgerTitle">Today's seals</h3>
+          <p class="count-line">
+            <span data-i18n="statCount">Pauses stamped</span>
+            <strong id="stat-count">0</strong>
+          </p>
+        </div>
+        <ul id="seals" class="seals"></ul>
+        <p id="empty-ledger" class="empty hidden" data-i18n="emptyLedger">No stamps yet</p>
+        <button id="copy" type="button" class="btn-ghost" data-i18n="btnExport">Copy ledger</button>
+      </aside>
+    </main>
+
+    <footer class="reveal" style="--d: 0.26s" data-i18n="privacyNote">privacy</footer>
+    <p id="toast" class="toast hidden" role="status"></p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
